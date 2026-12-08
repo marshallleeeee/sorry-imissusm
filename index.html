@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>psst. over here!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bubblegum: '#F7B6CE',
+              warmwhite: '#FFF9FB',
+              paleblush: '#FCE8F0',
+              strawberry: '#E98DB1',
+              mutedrose: '#A64E75',
+              deepberry: '#6E2B4B',
+            },
+            fontFamily: {
+              display: ['"Fraunces"', '"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              pixel: ['"Silkscreen"', 'monospace'],
+            },
+            boxShadow: {
+              scrapbook: '0 14px 35px -8px rgba(166, 78, 117, 0.18), 0 4px 12px -2px rgba(233, 141, 177, 0.14)',
+              paper: '0 20px 45px -12px rgba(166, 78, 117, 0.22), 0 2px 6px rgba(166, 78, 117, 0.08)',
+              sticker: '0 6px 14px rgba(166, 78, 117, 0.2)',
+            },
+            animation: {
+              'float-slow': 'floatSlow 6s ease-in-out infinite',
+              'float-delayed': 'floatSlow 7.5s ease-in-out 2s infinite',
+              'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+            },
+            keyframes: {
+              floatSlow: {
+                '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+                '50%': { opacity: '1', transform: 'scale(1.06)' },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @layer base {
+        :root {
+          --bg-pink-grad: radial-gradient(circle at 15% 15%, #fce8f0 0%, #fff9fb 48%, #f7b6ce 135%);
+        }
+        body {
+          background: var(--bg-pink-grad);
+          background-attachment: fixed;
+          min-height: 100dvh;
+          overflow-x: hidden;
+          font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+          color: #6e2b4b;
+        }
+      }
+
+      .halftone-dots {
+        background-image: radial-gradient(#e98db1 1.35px, transparent 1.35px);
+        background-size: 14px 14px;
+      }
+
+      .paper-lines {
+        background-image: linear-gradient(to bottom, rgba(233, 141, 177, 0.16) 1px, transparent 1px);
+        background-size: 100% 30px;
+      }
+
+      .washi-tape {
+        background: linear-gradient(90deg, rgba(247, 182, 206, 0.78), rgba(233, 141, 177, 0.65));
+        box-shadow: 0 2px 6px rgba(166, 78, 117, 0.12);
+        backdrop-filter: blur(2px);
+      }
+
+      @keyframes shakeGentle {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-8px) rotate(-0.8deg); }
+        40% { transform: translateX(8px) rotate(0.8deg); }
+        60% { transform: translateX(-6px) rotate(-0.5deg); }
+        80% { transform: translateX(6px) rotate(0.5deg); }
+      }
+
+      @keyframes shakeStronger {
+        0%, 100% { transform: translateX(0) scale(1); }
+        15% { transform: translateX(-11px) rotate(-1.4deg) scale(1.01); }
+        35% { transform: translateX(11px) rotate(1.4deg) scale(1.01); }
+        55% { transform: translateX(-9px) rotate(-1deg); }
+        75% { transform: translateX(9px) rotate(1deg); }
+        90% { transform: translateX(-4px); }
+      }
+
+      @keyframes shakeDramatic {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        12% { transform: translateX(-13px) rotate(-2deg); }
+        25% { transform: translateX(13px) rotate(2deg); }
+        38% { transform: translateX(-11px) rotate(-1.6deg); }
+        50% { transform: translateX(11px) rotate(1.6deg); }
+        65% { transform: translateX(-8px) rotate(-1deg); }
+        80% { transform: translateX(7px) rotate(0.8deg); }
+      }
+
+      .animate-shake-1 {
+        animation: shakeGentle 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+      .animate-shake-2 {
+        animation: shakeStronger 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+      .animate-shake-3 {
+        animation: shakeDramatic 0.62s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      }
+
+      @keyframes popInSoft {
+        0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+        70% { transform: translateY(-2px) scale(1.02); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .animate-pop-soft {
+        animation: popInSoft 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes eqBar {
+        0%, 100% { transform: scaleY(0.35); }
+        50% { transform: scaleY(1); }
+      }
+      .eq-bar-1 { animation: eqBar 0.85s ease-in-out infinite; }
+      .eq-bar-2 { animation: eqBar 0.65s ease-in-out 0.15s infinite; }
+      .eq-bar-3 { animation: eqBar 0.95s ease-in-out 0.3s infinite; }
+
+      .pixel-canvas {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React & Dependencies via ESM -->
+    <script type="module">
+      import React, { useState, useEffect, useRef, useCallback } from 'https://esm.sh/react@18.3.1';
+      import { createRoot } from 'https://esm.sh/react-dom@18.3.1/client';
+      import { motion, AnimatePresence, MotionConfig } from 'https://esm.sh/motion@11.11.17';
+      import gsap from 'https://esm.sh/gsap@3.12.5';
+      import confetti from 'https://esm.sh/canvas-confetti@1.9.3';
+      import {
+        Eye,
+        EyeOff,
+        Sparkles,
+        Play,
+        Pause,
+        Volume2,
+        VolumeX,
+        ArrowRight,
+        RotateCcw,
+        Heart,
+      } from 'https://esm.sh/lucide-react@0.460.0';
+
+      // =========================================================================
+      // MAZE DATA & LOGIC (Page 3: 15x15 Grid)
+      // 0 = walkable path, 1 = pink wall, 2 = start (masc), 3 = goal (coquette)
+      // =========================================================================
+      const MAZE_GRID = [
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 2, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+        [1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+        [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+        [1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+        [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      ];
+
+      const MAZE_ROWS = MAZE_GRID.length;
+      const MAZE_COLS = MAZE_GRID[0].length;
+
+      function findCell(target) {
+        for (let r = 0; r < MAZE_ROWS; r++) {
+          for (let c = 0; c < MAZE_COLS; c++) {
+            if (MAZE_GRID[r][c] === target) return { r, c };
+          }
+        }
+        return { r: 1, c: 1 };
+      }
+
+      const START_CELL = findCell(2);
+      const GOAL_CELL = findCell(3);
+
+      function isWalkable(r, c) {
+        if (r < 0 || r >= MAZE_ROWS || c < 0 || c >= MAZE_COLS) return false;
+        return MAZE_GRID[r][c] !== 1;
+      }
+
+      function findShortestPath(from, to) {
+        const queue = [[from]];
+        const visited = new Set([`${from.r},${from.c}`]);
+        const dirs = [
+          { dr: -1, dc: 0 },
+          { dr: 1, dc: 0 },
+          { dr: 0, dc: -1 },
+          { dr: 0, dc: 1 },
+        ];
+
+        while (queue.length > 0) {
+          const path = queue.shift();
+          const curr = path[path.length - 1];
+          if (curr.r === to.r && curr.c === to.c) {
+            return path;
+          }
+          for (const { dr, dc } of dirs) {
+            const nr = curr.r + dr;
+            const nc = curr.c + dc;
+            const key = `${nr},${nc}`;
+            if (isWalkable(nr, nc) && !visited.has(key)) {
+              visited.add(key);
+              queue.push([...path, { r: nr, c: nc }]);
+            }
+          }
+        }
+        return [from];
+      }
+
+      // =========================================================================
+      // PIXEL-ART SPRITES (Head + Minimal Clothing Only)
+      // =========================================================================
+      function MascWolfcutSprite({ size = 48, className = '' }) {
+        return (
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 16 16"
+            className={`pixel-canvas select-none ${className}`}
+            aria-label="Masc character head"
+          >
+            {/* Wolfcut shaggy top & side layers */}
+            <rect x="4" y="1" width="8" height="2" fill="#231921" />
+            <rect x="2" y="2" width="12" height="2" fill="#231921" />
+            <rect x="2" y="4" width="2" height="5" fill="#352532" />
+            <rect x="12" y="4" width="2" height="5" fill="#352532" />
+            <rect x="1" y="6" width="2" height="4" fill="#231921" />
+            <rect x="13" y="6" width="2" height="4" fill="#231921" />
+            {/* Shaggy bangs */}
+            <rect x="4" y="3" width="2" height="2" fill="#231921" />
+            <rect x="7" y="3" width="2" height="1" fill="#231921" />
+            <rect x="10" y="3" width="2" height="2" fill="#231921" />
+
+            {/* Face */}
+            <rect x="4" y="5" width="8" height="6" fill="#FFE0D6" />
+            <rect x="5" y="11" width="6" height="1" fill="#FFE0D6" />
+
+            {/* Eyes & soft blush */}
+            <rect x="5" y="6" width="2" height="2" fill="#1D1219" />
+            <rect x="9" y="6" width="2" height="2" fill="#1D1219" />
+            <rect x="5" y="6" width="1" height="1" fill="#FFFFFF" />
+            <rect x="9" y="6" width="1" height="1" fill="#FFFFFF" />
+            <rect x="4" y="8" width="2" height="1" fill="#F7A1BE" />
+            <rect x="10" y="8" width="2" height="1" fill="#F7A1BE" />
+            {/* Small mouth */}
+            <rect x="7" y="9" width="2" height="1" fill="#B55A7D" />
+
+            {/* Minimal black collar / shirt detail */}
+            <rect x="4" y="12" width="8" height="3" fill="#1A1419" />
+            <rect x="6" y="12" width="4" height="1" fill="#FFE0D6" />
+          </svg>
+        );
+      }
+
+      function CoquetteWavySprite({ size = 48, className = '' }) {
+        return (
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 16 16"
+            className={`pixel-canvas select-none ${className}`}
+            aria-label="Coquette character head"
+          >
+            {/* Coquette pink ribbon bow on top */}
+            <rect x="5" y="0" width="2" height="2" fill="#E98DB1" />
+            <rect x="9" y="0" width="2" height="2" fill="#E98DB1" />
+            <rect x="7" y="1" width="2" height="2" fill="#A64E75" />
+            <rect x="6" y="2" width="1" height="1" fill="#FCE8F0" />
+            <rect x="9" y="2" width="1" height="1" fill="#FCE8F0" />
+
+            {/* Soft wavy hair */}
+            <rect x="4" y="2" width="8" height="2" fill="#6E3B52" />
+            <rect x="2" y="3" width="12" height="2" fill="#6E3B52" />
+            <rect x="2" y="5" width="2" height="3" fill="#8A4B67" />
+            <rect x="12" y="5" width="2" height="3" fill="#8A4B67" />
+            <rect x="1" y="7" width="2" height="3" fill="#6E3B52" />
+            <rect x="13" y="7" width="2" height="3" fill="#6E3B52" />
+            <rect x="2" y="10" width="2" height="2" fill="#8A4B67" />
+            <rect x="12" y="10" width="2" height="2" fill="#8A4B67" />
+
+            {/* Face */}
+            <rect x="4" y="5" width="8" height="6" fill="#FFF0EB" />
+            <rect x="5" y="11" width="6" height="1" fill="#FFF0EB" />
+
+            {/* Sweet eyes + lashes + rosy cheeks */}
+            <rect x="5" y="6" width="2" height="2" fill="#4A2035" />
+            <rect x="9" y="6" width="2" height="2" fill="#4A2035" />
+            <rect x="4" y="6" width="1" height="1" fill="#6E3B52" />
+            <rect x="11" y="6" width="1" height="1" fill="#6E3B52" />
+            <rect x="5" y="6" width="1" height="1" fill="#FFFFFF" />
+            <rect x="9" y="6" width="1" height="1" fill="#FFFFFF" />
+            <rect x="4" y="8" width="2" height="1" fill="#F7B6CE" />
+            <rect x="10" y="8" width="2" height="1" fill="#F7B6CE" />
+            <rect x="7" y="9" width="2" height="1" fill="#D96B96" />
+
+            {/* Minimal lace/ribbon collar detail */}
+            <rect x="4" y="12" width="8" height="3" fill="#FCE8F0" />
+            <rect x="7" y="12" width="2" height="2" fill="#E98DB1" />
+          </svg>
+        );
+      }
+
+      function PixelFlower({ size = 16, className = '' }) {
+        return (
+          <svg width={size} height={size} viewBox="0 0 8 8" className={`pixel-canvas ${className}`} aria-hidden="true">
+            <rect x="3" y="1" width="2" height="2" fill="#F7B6CE" />
+            <rect x="3" y="5" width="2" height="2" fill="#F7B6CE" />
+            <rect x="1" y="3" width="2" height="2" fill="#F7B6CE" />
+            <rect x="5" y="3" width="2" height="2" fill="#F7B6CE" />
+            <rect x="3" y="3" width="2" height="2" fill="#FFE37A" />
+          </svg>
+        );
+      }
+
+      // =========================================================================
+      // BACKGROUND DECORATIONS & PAGE TRANSITION
+      // =========================================================================
+      function BackgroundDecor({ variant = 'entrance' }) {
+        const containerRef = useRef(null);
+
+        useEffect(() => {
+          const el = containerRef.current;
+          if (!el) return;
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) return;
+
+          const handleMouseMove = (e) => {
+            const xRatio = e.clientX / window.innerWidth - 0.5;
+            const yRatio = e.clientY / window.innerHeight - 0.5;
+            gsap.to('.parallax-slow', {
+              x: xRatio * 18,
+              y: yRatio * 18,
+              duration: 1.1,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+            gsap.to('.parallax-fast', {
+              x: xRatio * -30,
+              y: yRatio * -30,
+              duration: 0.9,
+              ease: 'power2.out',
+              overwrite: 'auto',
+            });
+          };
+
+          window.addEventListener('mousemove', handleMouseMove, { passive: true });
+          return () => window.removeEventListener('mousemove', handleMouseMove);
+        }, []);
+
+        return (
+          <div ref={containerRef} className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+            {/* Soft pink gradient blobs */}
+            <div className="parallax-slow absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-bubblegum/35 blur-3xl animate-float-slow" />
+            <div className="parallax-fast absolute top-1/3 -right-24 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-strawberry/25 blur-3xl animate-float-delayed" />
+            <div className="parallax-slow absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-paleblush blur-3xl" />
+
+            {/* Halftone pattern accents */}
+            <div className="parallax-slow absolute top-12 right-6 sm:right-16 w-28 h-28 sm:w-40 sm:h-40 rounded-2xl halftone-dots opacity-45 rotate-12" />
+            <div className="parallax-fast absolute bottom-14 left-5 sm:left-14 w-24 h-24 sm:w-36 sm:h-36 rounded-full halftone-dots opacity-35 -rotate-6" />
+
+            {/* Oversized question-mark graphic elements on entrance */}
+            {variant === 'entrance' && (
+              <>
+                <div className="parallax-fast absolute -left-6 top-16 sm:left-8 sm:top-20 font-display font-bold text-[120px] sm:text-[180px] leading-none text-strawberry/15 select-none -rotate-12">
+                  ?
+                </div>
+                <div className="parallax-slow absolute -right-4 bottom-20 sm:right-10 sm:bottom-16 font-display font-bold text-[105px] sm:text-[160px] leading-none text-mutedrose/12 select-none rotate-12">
+                  ?
+                </div>
+              </>
+            )}
+
+            {/* Hand-drawn SVG flourishes & sparkles */}
+            <svg className="parallax-fast absolute top-24 left-[18%] w-8 h-8 text-mutedrose/30 animate-pulse-soft" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="currentColor" />
+            </svg>
+            <svg className="parallax-slow absolute bottom-32 right-[20%] w-6 h-6 text-strawberry/45 animate-float-slow" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" fill="currentColor" />
+            </svg>
+            <svg className="parallax-slow hidden sm:block top-1/2 left-8 absolute w-24 h-10 text-strawberry/30 -rotate-12" viewBox="0 0 120 40" fill="none">
+              <path
+                d="M4 26C22 8 38 36 58 18C76 2 94 34 116 14"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        );
+      }
+
+      function PageTransition({ children, pageKey }) {
+        return (
+          <motion.div
+            key={pageKey}
+            initial={{ opacity: 0, y: 20, scale: 0.985, filter: 'blur(4px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -14, scale: 0.99, filter: 'blur(3px)' }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 py-8 sm:px-6"
+          >
+            {children}
+          </motion.div>
+        );
+      }
+
+      // =========================================================================
+      // MUSIC PLAYER (Her's - "Harvey" chorus via /audio/ ) 
+      // Auto-plays on first user interaction or automatically if allowed by browser
+      // =========================================================================
+      <audio src="Harvey - Her's mp3"></audio>
+      function MusicPlayer({ autoPlayTrigger }) {
+        const audioRef = useRef(null);
+        const [isPlaying, setIsPlaying] = useState(false);
+        const [isMuted, setIsMuted] = useState(false);
+        const [hasAudioError, setHasAudioError] = useState(false);
+
+        const attemptPlay = useCallback(async () => {
+          const audio = audioRef.current;
+          if (!audio || hasAudioError) return;
+          try {
+            audio.volume = 0.65;
+            await audio.play();
+            setIsPlaying(true);
+          } catch {
+            // Autoplay may wait for next user gesture; stay graceful
+          }
+        }, [hasAudioError]);
+
+        useEffect(() => {
+          attemptPlay();
+        }, [attemptPlay]);
+
+        useEffect(() => {
+          if (autoPlayTrigger > 0) {
+            attemptPlay();
+          }
+        }, [autoPlayTrigger, attemptPlay]);
+
+        useEffect(() => {
+          const onFirstGesture = () => {
+            const audio = audioRef.current;
+            if (audio && audio.paused && !hasAudioError) {
+              audio
+                .play()
+                .then(() => setIsPlaying(true))
+                .catch(() => {});
+            }
+            window.removeEventListener('pointerdown', onFirstGesture);
+            window.removeEventListener('keydown', onFirstGesture);
+          };
+
+          window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+          window.addEventListener('keydown', onFirstGesture, { passive: true });
+          return () => {
+            window.removeEventListener('pointerdown', onFirstGesture);
+            window.removeEventListener('keydown', onFirstGesture);
+          };
+        }, [hasAudioError]);
+
+        const togglePlay = async () => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          if (isPlaying) {
+            audio.pause();
+            setIsPlaying(false);
+          } else {
+            try {
+              await audio.play();
+              setIsPlaying(true);
+              setHasAudioError(false);
+            } catch {
+              setIsPlaying(false);
+            }
+          }
+        };
+
+        const toggleMute = () => {
+          const audio = audioRef.current;
+          if (!audio) return;
+          const nextMuted = !isMuted;
+          audio.muted = nextMuted;
+          setIsMuted(nextMuted);
+        };
+
+        return (
+          <div className="fixed top-4 right-4 z-40 flex items-center gap-1.5 rounded-full bg-warmwhite/90 backdrop-blur-md border border-bubblegum/80 px-2.5 py-1.5 shadow-sticker">
+            <audio
+              ref={audioRef}
+              src="/audio/purple-chorus.mp3"
+              loop
+              preload="auto"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
+              onError={() => {
+                setHasAudioError(true);
+                setIsPlaying(false);
+              }}
+            />
+
+            <button
+              type="button"
+              onClick={togglePlay}
+              aria-label={isPlaying ? 'Pause music' : 'Play music'}
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-bubblegum/55 hover:bg-strawberry/50 active:scale-95 text-deepberry transition"
+            >
+              {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+            </button>
+
+            {/* Subtle animated music indicator */}
+            <div className="flex items-end gap-[2.5px] h-4 px-1" aria-hidden="true">
+              <span
+                className={`w-[3px] h-3.5 rounded-full bg-mutedrose origin-bottom transition-opacity ${
+                  isPlaying && !isMuted ? 'eq-bar-1 opacity-100' : 'scale-y-35 opacity-45'
+                }`}
+              />
+              <span
+                className={`w-[3px] h-3.5 rounded-full bg-strawberry origin-bottom transition-opacity ${
+                  isPlaying && !isMuted ? 'eq-bar-2 opacity-100' : 'scale-y-50 opacity-45'
+                }`}
+              />
+              <span
+                className={`w-[3px] h-3.5 rounded-full bg-mutedrose origin-bottom transition-opacity ${
+                  isPlaying && !isMuted ? 'eq-bar-3 opacity-100' : 'scale-y-35 opacity-45'
+                }`}
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? 'Unmute music' : 'Mute music'}
+              className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-paleblush active:scale-95 text-mutedrose transition"
+            >
+              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // PAGE 1 — PASSWORD ENTRANCE
+      // Exact text & password rules strictly preserved.
+      // =========================================================================
+      function Page1Entrance({ onSuccessNavigate, onInteract }) {
+        const [password, setPassword] = useState('');
+        const [showPassword, setShowPassword] = useState(false);
+        const [showHint, setShowHint] = useState(false);
+        const [wrongCount, setWrongCount] = useState(0);
+        const [shakeKey, setShakeKey] = useState(0);
+        const [isUnlocked, setIsUnlocked] = useState(false);
+        const [isFocused, setIsFocused] = useState(false);
+
+        const cardRef = useRef(null);
+
+        const triggerConfetti = () => {
+          try {
+            confetti({
+              particleCount: 85,
+              spread: 75,
+              origin: { y: 0.62 },
+              colors: ['#F7B6CE', '#E98DB1', '#FFF9FB', '#FCE8F0', '#A64E75'],
+            });
+          } catch {
+            // Ignore if confetti canvas unavailable
+          }
+        };
+
+        const handleSubmit = (e) => {
+          if (e) e.preventDefault();
+          onInteract?.();
+
+          const trimmed = password.trim();
+          if (!trimmed) return;
+
+          if (trimmed.toLowerCase() === 'naykisya') {
+            setIsUnlocked(true);
+            triggerConfetti();
+            if (cardRef.current) {
+              gsap.fromTo(
+                cardRef.current,
+                { scale: 0.97 },
+                { scale: 1.02, duration: 0.35, yoyo: true, repeat: 1, ease: 'back.out(1.7)' }
+              );
+            }
+          } else {
+            const nextWrong = wrongCount + 1;
+            setWrongCount(nextWrong);
+            setShakeKey((k) => k + 1);
+          }
+        };
+
+        const errorMessage =
+          wrongCount === 0
+            ? ''
+            : wrongCount === 1
+            ? 'oopsie, that’s not it.'
+            : wrongCount === 2
+            ? 'nope, not this time.'
+            : 'at this point, just ask me TwT';
+
+        const shakeClass =
+          wrongCount === 1
+            ? 'animate-shake-1'
+            : wrongCount === 2
+            ? 'animate-shake-2'
+            : wrongCount >= 3
+            ? 'animate-shake-3'
+            : '';
+
+        return (
+          <div className="w-full max-w-md mx-auto">
+            {/* Layered back scrapbook card */}
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -inset-1.5 rounded-[2rem] bg-bubblegum/45 -rotate-2 translate-y-1.5"
+              />
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -inset-1 rounded-[2rem] bg-paleblush/90 rotate-1"
+              />
+
+              <div
+                ref={cardRef}
+                className={`relative rounded-[1.85rem] bg-warmwhite/95 backdrop-blur-md border-2 p-6 sm:p-8 transition-shadow duration-500 ${
+                  isUnlocked
+                    ? 'border-strawberry shadow-[0_0_45px_rgba(233,141,177,0.55),0_20px_45px_-12px_rgba(166,78,117,0.25)]'
+                    : 'border-bubblegum/80 shadow-scrapbook'
+                }`}
+              >
+                {/* Top washi tape */}
+                <div
+                  aria-hidden="true"
+                  className="washi-tape w-28 h-5 rounded-sm mx-auto -mt-10 mb-5 -rotate-2"
+                />
+
+                {!isUnlocked ? (
+                  <div>
+                    <div className="text-center mb-6">
+                      <span className="inline-block text-xs sm:text-sm font-semibold tracking-wide text-mutedrose bg-paleblush px-3.5 py-1 rounded-full border border-bubblegum/70 mb-3">
+                        psst. over here!
+                      </span>
+                      <h1 className="font-display text-3xl sm:text-4xl font-bold text-deepberry tracking-tight">
+                        who are you?
+                      </h1>
+                      <p className="mt-2 text-sm sm:text-base text-mutedrose/90">
+                        let’s see if you know your way around here.
+                      </p>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                      <div>
+                        <label
+                          htmlFor="secret-password"
+                          className="block text-sm font-semibold text-deepberry mb-1.5"
+                        >
+                          password, please!
+                        </label>
+
+                        <div
+                          key={shakeKey}
+                          className={`relative flex items-center rounded-2xl bg-paleblush/65 border-2 transition-all ${shakeClass} ${
+                            wrongCount > 0
+                              ? 'border-strawberry ring-4 ring-bubblegum/35'
+                              : isFocused
+                              ? 'border-mutedrose ring-4 ring-bubblegum/30 bg-warmwhite'
+                              : 'border-bubblegum/80 hover:border-strawberry'
+                          }`}
+                        >
+                          <input
+                            id="secret-password"
+                            type={showPassword ? 'text' : 'password'}
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            onFocus={() => setIsFocused(true)}
+                            onBlur={() => setIsFocused(false)}
+                            placeholder="go on, take a guess"
+                            autoComplete="off"
+                            className="w-full bg-transparent px-4 py-3.5 pr-12 text-base text-deepberry placeholder:text-mutedrose/50 focus:outline-none rounded-2xl"
+                          />
+
+                          <button
+                            type="button"
+                            onClick={() => setShowPassword((prev) => !prev)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            className="absolute right-3 p-1.5 rounded-xl text-mutedrose hover:text-deepberry hover:bg-bubblegum/30 transition"
+                          >
+                            {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                          </button>
+                        </div>
+
+                        {/* Incorrect attempt feedback */}
+                        {errorMessage && (
+                          <div
+                            key={`err-${shakeKey}`}
+                            role="status"
+                            className="animate-pop-soft mt-2.5 flex items-center gap-2 text-xs sm:text-sm font-medium text-mutedrose bg-paleblush/90 border border-bubblegum/80 rounded-xl px-3.5 py-2"
+                          >
+                            <Sparkles className="w-4 h-4 shrink-0 text-strawberry" />
+                            <span>{errorMessage}</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Hint toggle */}
+                      <div className="pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => setShowHint((h) => !h)}
+                          className="text-xs sm:text-sm font-medium text-mutedrose underline decoration-bubblegum decoration-2 underline-offset-4 hover:text-deepberry transition"
+                        >
+                          need a clue?
+                        </button>
+
+                        {showHint && (
+                          <div className="animate-pop-soft mt-2 rounded-xl bg-paleblush/70 border border-dashed border-strawberry px-3.5 py-2 text-xs sm:text-sm text-deepberry">
+                            someone i happen to adore.
+                          </div>
+                        )}
+                      </div>
+
+                      <motion.button
+                        type="submit"
+                        whileHover={{ scale: 1.015 }}
+                        whileTap={{ scale: 0.97 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                        className="w-full mt-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-strawberry via-bubblegum to-strawberry text-deepberry font-bold text-base shadow-sticker hover:shadow-scrapbook border border-mutedrose/25 flex items-center justify-center gap-2 transition"
+                      >
+                        <span>let’s gooo</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </motion.button>
+                    </form>
+
+                    <p className="mt-6 text-center text-xs text-mutedrose/80">
+                      be nice. i tried :p
+                    </p>
+                  </div>
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                    className="text-center py-4 space-y-5"
+                  >
+                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-paleblush border-2 border-bubblegum text-mutedrose shadow-sticker">
+                      <Sparkles className="w-7 h-7 text-strawberry" />
+                    </div>
+
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-deepberry leading-snug">
+                      THERE SHE IS!!! YOU MADE ITTT!
+                    </h2>
+
+                    <p className="text-sm sm:text-base text-mutedrose font-medium">
+                      come on, i’ve got something to show you.
+                    </p>
+
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.96 }}
+                      onClick={() => {
+                        onInteract?.();
+                        onSuccessNavigate();
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-strawberry to-bubblegum text-deepberry font-bold text-base shadow-scrapbook border border-mutedrose/25 hover:brightness-105 transition"
+                    >
+                      <span>show me!</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </motion.button>
+                  </motion.div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // PAGE 2 — THE COMPLAINT LETTER
+      // Envelope opens with GSAP, letter slides out & unfolds, exact text preserved.
+      // =========================================================================
+      const COMPLAINT_PARAGRAPHS = [
+        'EXCUSE ME???',
+        'i’d like to file a very serious complaint.',
+        'i’ve been missing you. like, A LOT. and honestly, this is getting ridiculous. :(',
+        'do you have any idea how often you randomly pop into my head? i’ll just be doing my own thing and then suddenly it’s you again. HELLO??? can i get a break???',
+        'and another thing. why am i the one missing you this much? are you not missing me too? because i think that’s VERY unfair of you.',
+        'i miss talking to you, i miss seeing you, and i miss having you around. even if we haven’t known each other for that long, somehow you’ve become someone i keep looking forward to.',
+        'so yeah. i’m a little lost without you around, and i’m starting to think i’ve wandered a bit too far from where i’m supposed to be.',
+        'anyway, if you don’t mind… could you help me find my way back? :(',
+      ];
+
+      function Page2ComplaintLetter({ onNextPage, onInteract }) {
+        const [isOpened, setIsOpened] = useState(false);
+        const [isAnimating, setIsAnimating] = useState(false);
+        const [letterReady, setLetterReady] = useState(false);
+
+        const sceneRef = useRef(null);
+        const flapRef = useRef(null);
+        const envelopeBodyRef = useRef(null);
+        const letterCardRef = useRef(null);
+
+        const handleOpenEnvelope = () => {
+          if (isOpened || isAnimating) return;
+          onInteract?.();
+          setIsAnimating(true);
+
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) {
+            setIsOpened(true);
+            setLetterReady(true);
+            setIsAnimating(false);
+            return;
+          }
+
+          const tl = gsap.timeline({
+            onComplete: () => {
+              setIsOpened(true);
+              setIsAnimating(false);
+              setLetterReady(true);
+            },
+          });
+
+          // 1. Envelope top flap swings open
+          tl.to(flapRef.current, {
+            rotateX: 175,
+            transformOrigin: 'top center',
+            duration: 0.65,
+            ease: 'power2.inOut',
+          })
+            // 2. Paper slides upward out of the envelope with shadow shift
+            .to(
+              letterCardRef.current,
+              {
+                y: -68,
+                scale: 1.03,
+                boxShadow: '0 26px 55px -10px rgba(166, 78, 117, 0.3)',
+                duration: 0.72,
+                ease: 'power3.out',
+              },
+              '-=0.2'
+            )
+            // 3. Envelope gently recedes while paper unfolds into full view
+            .to(
+              envelopeBodyRef.current,
+              {
+                opacity: 0,
+                y: 26,
+                scale: 0.94,
+                duration: 0.45,
+                ease: 'power2.in',
+              },
+              '-=0.25'
+            )
+            .fromTo(
+              letterCardRef.current,
+              { y: -68, scale: 1.03 },
+              {
+                y: 0,
+                scale: 1,
+                duration: 0.6,
+                ease: 'back.out(1.25)',
+              }
+            );
+        };
+
+        return (
+          <div ref={sceneRef} className="w-full max-w-xl mx-auto">
+            {!letterReady ? (
+              <div className="flex flex-col items-center text-center space-y-6">
+                <div className="bg-warmwhite/90 backdrop-blur-md border-2 border-bubblegum/80 rounded-3xl px-6 py-5 shadow-scrapbook max-w-md w-full">
+                  <p className="font-display text-xl sm:text-2xl font-semibold text-deepberry whitespace-pre-line leading-relaxed">
+                    {`i’ve got a complaint.\nand you’re the one i’m complaining about. :(`}
+                  </p>
+                </div>
+
+                {/* Envelope Stage */}
+                <div className="relative w-72 sm:w-80 h-48 sm:h-52 my-2" style={{ perspective: '900px' }}>
+                  {/* Letter peeking inside */}
+                  <div
+                    ref={letterCardRef}
+                    className="absolute inset-x-4 top-5 bottom-3 rounded-2xl bg-warmwhite border border-bubblegum/80 shadow-paper p-4 flex flex-col justify-between z-10"
+                  >
+                    <div className="w-16 h-1.5 rounded-full bg-bubblegum/70 mx-auto" />
+                    <div className="space-y-2 opacity-60">
+                      <div className="h-2 rounded bg-paleblush w-3/4" />
+                      <div className="h-2 rounded bg-paleblush w-full" />
+                      <div className="h-2 rounded bg-paleblush w-5/6" />
+                    </div>
+                  </div>
+
+                  {/* Envelope Front Pocket & Flap */}
+                  <div
+                    ref={envelopeBodyRef}
+                    className="relative w-full h-full z-20 pointer-events-none"
+                  >
+                    {/* Back of envelope */}
+                    <div className="absolute inset-0 rounded-3xl bg-paleblush border-2 border-bubblegum shadow-scrapbook" />
+
+                    {/* Side & bottom folds via SVG */}
+                    <svg
+                      viewBox="0 0 320 208"
+                      className="absolute inset-0 w-full h-full rounded-3xl"
+                      preserveAspectRatio="none"
+                    >
+                      <polygon points="0,0 165,112 0,208" fill="#F7B6CE" fillOpacity="0.65" />
+                      <polygon points="320,0 155,112 320,208" fill="#E98DB1" fillOpacity="0.45" />
+                      <polygon points="0,208 160,96 320,208" fill="#FCE8F0" stroke="#E98DB1" strokeWidth="2" />
+                    </svg>
+
+                    {/* Top Triangular Flap */}
+                    <div
+                      ref={flapRef}
+                      style={{ transformStyle: 'preserve-3d' }}
+                      className="absolute inset-x-0 top-0 h-28 z-30"
+                    >
+                      <svg viewBox="0 0 320 112" className="w-full h-full drop-shadow-sm" preserveAspectRatio="none">
+                        <polygon
+                          points="0,0 320,0 160,110"
+                          fill="#F7B6CE"
+                          stroke="#E98DB1"
+                          strokeWidth="2.5"
+                        />
+                      </svg>
+                      {/* Heart wax/sticker seal */}
+                      <div className="absolute left-1/2 -translate-x-1/2 bottom-1 w-9 h-9 rounded-full bg-mutedrose text-warmwhite flex items-center justify-center shadow-sticker border-2 border-warmwhite">
+                        <Heart className="w-4 h-4 fill-current" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  disabled={isAnimating}
+                  onClick={handleOpenEnvelope}
+                  className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-strawberry via-bubblegum to-strawberry text-deepberry font-bold text-base shadow-scrapbook border border-mutedrose/25 hover:brightness-105 disabled:opacity-70 transition"
+                >
+                  open it !!
+                </motion.button>
+              </div>
+            ) : (
+              /* Unfolded Letter Presentation */
+              <motion.article
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="relative rounded-[1.85rem] bg-warmwhite paper-lines border-2 border-bubblegum/85 shadow-paper px-6 py-8 sm:px-10 sm:py-10"
+              >
+                {/* Decorative scrapbook tape & corner doodle */}
+                <div
+                  aria-hidden="true"
+                  className="washi-tape w-24 h-5 rounded-sm absolute -top-2.5 left-8 -rotate-3"
+                />
+                <div
+                  aria-hidden="true"
+                  className="washi-tape w-24 h-5 rounded-sm absolute -top-2.5 right-8 rotate-3"
+                />
+
+                <div className="space-y-4 sm:space-y-5 text-deepberry text-[15px] sm:text-base leading-[1.78]">
+                  {COMPLAINT_PARAGRAPHS.map((para, idx) => (
+                    <motion.p
+                      key={idx}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.1 + idx * 0.14, duration: 0.42, ease: 'easeOut' }}
+                      className={idx === 0 ? 'font-display font-bold text-lg sm:text-xl text-mutedrose' : ''}
+                    >
+                      {para}
+                    </motion.p>
+                  ))}
+                </div>
+
+                {/* Subtle navigation button to Page 3 */}
+                <div className="mt-8 pt-5 border-t border-bubblegum/50 flex justify-end">
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.04, x: 2 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={() => {
+                      onInteract?.();
+                      onNextPage();
+                    }}
+                    aria-label="Continue to page 3"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-paleblush hover:bg-bubblegum/65 text-deepberry font-semibold text-sm border border-bubblegum shadow-sticker transition"
+                  >
+                    <ArrowRight className="w-4 h-4 text-mutedrose" />
+                  </motion.button>
+                </div>
+              </motion.article>
+            )}
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // PAGE 3 — THE INTERACTIVE PIXEL-ART MAZE
+      // Drag (mouse & touchscreen) or tap/arrow keys, wall collision, reunion scene.
+      // Exact introductory & success texts strictly preserved.
+      // =========================================================================
+      const INTRO_TEXT_PAGE3 =
+        'EXCUSE ME??? I’M LOST. :(and apparently, you’re the only person who knows the way home.help me find my way back to you?';
+
+      const SUCCESS_TEXT_PAGE3 =
+        'THERE YOU ARE!!!I MISSED YOU SO MUCH. :( do you know how badly i wanted to see you?';
+
+      function Page3Maze({ onNextPage, onInteract }) {
+        const [playerPos, setPlayerPos] = useState(START_CELL);
+        const [isDragging, setIsDragging] = useState(false);
+        const [isCompleted, setIsCompleted] = useState(false);
+        const [stepTrail, setStepTrail] = useState([`${START_CELL.r},${START_CELL.c}`]);
+
+        const boardRef = useRef(null);
+        const reunionRef = useRef(null);
+        const mascReunionRef = useRef(null);
+        const coquetteReunionRef = useRef(null);
+
+        const moveToCell = useCallback(
+          (nextR, nextC) => {
+            if (isCompleted) return;
+            if (!isWalkable(nextR, nextC)) return;
+
+            setPlayerPos((prev) => {
+              if (prev.r === nextR && prev.c === nextC) return prev;
+              const updated = { r: nextR, c: nextC };
+              setStepTrail((trail) => {
+                const key = `${nextR},${nextC}`;
+                return trail.includes(key) ? trail : [...trail, key];
+              });
+
+              if (nextR === GOAL_CELL.r && nextC === GOAL_CELL.c) {
+                setIsCompleted(true);
+                setIsDragging(false);
+              }
+              return updated;
+            });
+          },
+          [isCompleted]
+        );
+
+        // Smooth step-by-step pathing toward pointer cell so dragging never skips walls
+        const guideTowardPointer = useCallback(
+          (clientX, clientY) => {
+            if (isCompleted || !boardRef.current) return;
+            const rect = boardRef.current.getBoundingClientRect();
+            const relX = clientX - rect.left;
+            const relY = clientY - rect.top;
+            if (relX < 0 || relY < 0 || relX > rect.width || relY > rect.height) return;
+
+            const targetC = Math.min(MAZE_COLS - 1, Math.max(0, Math.floor((relX / rect.width) * MAZE_COLS)));
+            const targetR = Math.min(MAZE_ROWS - 1, Math.max(0, Math.floor((relY / rect.height) * MAZE_ROWS)));
+
+            if (!isWalkable(targetR, targetC)) return;
+            if (targetR === playerPos.r && targetC === playerPos.c) return;
+
+            const path = findShortestPath(playerPos, { r: targetR, c: targetC });
+            if (path.length > 1) {
+              moveToCell(path[1].r, path[1].c);
+            }
+          },
+          [isCompleted, playerPos, moveToCell]
+        );
+
+        const handlePointerDown = (e) => {
+          if (isCompleted) return;
+          onInteract?.();
+          setIsDragging(true);
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {
+            // Fallback for browsers without pointer capture on touch
+          }
+          guideTowardPointer(e.clientX, e.clientY);
+        };
+
+        const handlePointerMove = (e) => {
+          if (!isDragging || isCompleted) return;
+          guideTowardPointer(e.clientX, e.clientY);
+        };
+
+        const handlePointerUp = () => {
+          setIsDragging(false);
+        };
+
+        // Keyboard support for desktop convenience
+        useEffect(() => {
+          const onKeyDown = (e) => {
+            if (isCompleted) return;
+            const map = {
+              ArrowUp: [-1, 0],
+              w: [-1, 0],
+              W: [-1, 0],
+              ArrowDown: [1, 0],
+              s: [1, 0],
+              S: [1, 0],
+              ArrowLeft: [0, -1],
+              a: [0, -1],
+              A: [0, -1],
+              ArrowRight: [0, 1],
+              d: [0, 1],
+              D: [0, 1],
+            };
+            const delta = map[e.key];
+            if (delta) {
+              e.preventDefault();
+              onInteract?.();
+              moveToCell(playerPos.r + delta[0], playerPos.c + delta[1]);
+            }
+          };
+          window.addEventListener('keydown', onKeyDown);
+          return () => window.removeEventListener('keydown', onKeyDown);
+        }, [playerPos, isCompleted, moveToCell, onInteract]);
+
+        // Reunion animation sequence when reaching coquette character
+        useEffect(() => {
+          if (!isCompleted) return;
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced) return;
+
+          const tl = gsap.timeline();
+          if (mascReunionRef.current && coquetteReunionRef.current) {
+            tl.fromTo(
+              mascReunionRef.current,
+              { x: -34, scale: 0.95 },
+              { x: 0, scale: 1.06, duration: 0.55, ease: 'back.out(1.7)' }
+            ).fromTo(
+              coquetteReunionRef.current,
+              { x: 34, scale: 0.95 },
+              { x: 0, scale: 1.06, duration: 0.55, ease: 'back.out(1.7)' },
+              '<'
+            );
+          }
+        }, [isCompleted]);
+
+        const handleReset = () => {
+          onInteract?.();
+          setIsCompleted(false);
+          setIsDragging(false);
+          setPlayerPos(START_CELL);
+          setStepTrail([`${START_CELL.r},${START_CELL.c}`]);
+        };
+
+        const cellPercentW = 100 / MAZE_COLS;
+        const cellPercentH = 100 / MAZE_ROWS;
+
+        return (
+          <div className="w-full max-w-lg mx-auto flex flex-col items-center space-y-4">
+            {/* Introductory text card */}
+            <div className="w-full rounded-3xl bg-warmwhite/92 backdrop-blur-md border-2 border-bubblegum/85 px-5 py-4 shadow-scrapbook text-center">
+              <p className="text-sm sm:text-base font-medium text-deepberry leading-relaxed">
+                {INTRO_TEXT_PAGE3}
+              </p>
+            </div>
+
+            {!isCompleted ? (
+              <>
+                {/* Maze Container */}
+                <div className="relative w-full aspect-square max-w-[380px] sm:max-w-[420px] rounded-[1.75rem] bg-paleblush p-2.5 sm:p-3 border-2 border-bubblegum shadow-paper select-none">
+                  <div
+                    ref={boardRef}
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                    role="application"
+                    aria-label="Interactive pixel maze"
+                    className="relative w-full h-full rounded-2xl overflow-hidden bg-warmwhite border border-bubblegum/70 touch-none cursor-grab active:cursor-grabbing"
+                  >
+                    {/* Grid Cells */}
+                    <div
+                      className="grid w-full h-full"
+                      style={{
+                        gridTemplateColumns: `repeat(${MAZE_COLS}, minmax(0, 1fr))`,
+                        gridTemplateRows: `repeat(${MAZE_ROWS}, minmax(0, 1fr))`,
+                      }}
+                    >
+                      {MAZE_GRID.map((row, rIdx) =>
+                        row.map((cell, cIdx) => {
+                          const isWall = cell === 1;
+                          const visited = stepTrail.includes(`${rIdx},${cIdx}`);
+                          const hasFlower =
+                            !isWall &&
+                            ((rIdx === 3 && cIdx === 2) ||
+                              (rIdx === 5 && cIdx === 8) ||
+                              (rIdx === 9 && cIdx === 5) ||
+                              (rIdx === 11 && cIdx === 11));
+
+                          return (
+                            <div
+                              key={`${rIdx}-${cIdx}`}
+                              onClick={() => {
+                                if (!isWall) {
+                                  const path = findShortestPath(playerPos, { r: rIdx, c: cIdx });
+                                  if (path.length === 2) {
+                                    moveToCell(rIdx, cIdx);
+                                  }
+                                }
+                              }}
+                              className={`relative flex items-center justify-center transition-colors duration-150 ${
+                                isWall
+                                  ? 'bg-gradient-to-br from-bubblegum to-strawberry/85 border-[0.5px] border-mutedrose/20'
+                                  : visited
+                                  ? 'bg-paleblush/75'
+                                  : 'bg-warmwhite'
+                              }`}
+                            >
+                              {hasFlower && <PixelFlower size={14} className="opacity-85 pointer-events-none" />}
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+
+                    {/* Destination Coquette Character */}
+                    <div
+                      style={{
+                        width: `${cellPercentW}%`,
+                        height: `${cellPercentH}%`,
+                        left: `${GOAL_CELL.c * cellPercentW}%`,
+                        top: `${GOAL_CELL.r * cellPercentH}%`,
+                      }}
+                      className="absolute flex items-center justify-center pointer-events-none z-10 animate-float-slow"
+                    >
+                      <CoquetteWavySprite size={28} className="w-[82%] h-[82%] drop-shadow" />
+                    </div>
+
+                    {/* Controllable Masc Character */}
+                    <div
+                      style={{
+                        width: `${cellPercentW}%`,
+                        height: `${cellPercentH}%`,
+                        left: `${playerPos.c * cellPercentW}%`,
+                        top: `${playerPos.r * cellPercentH}%`,
+                      }}
+                      className={`absolute flex items-center justify-center pointer-events-none z-20 transition-all duration-100 ease-out ${
+                        isDragging ? 'scale-110' : 'scale-100'
+                      }`}
+                    >
+                      <div
+                        className={`rounded-full p-0.5 transition-shadow ${
+                          isDragging ? 'ring-2 ring-mutedrose/60 shadow-sticker bg-warmwhite/70' : ''
+                        }`}
+                      >
+                        <MascWolfcutSprite size={28} className="w-[82%] h-[82%] drop-shadow" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Reset button only */}
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  aria-label="Reset maze"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-warmwhite/90 hover:bg-paleblush text-mutedrose hover:text-deepberry text-xs font-semibold border border-bubblegum shadow-sticker active:scale-95 transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </>
+            ) : (
+              /* Reunion Scene */
+              <motion.div
+                ref={reunionRef}
+                initial={{ opacity: 0, scale: 0.92, y: 14 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full rounded-[1.85rem] bg-warmwhite/95 backdrop-blur-md border-2 border-strawberry shadow-paper p-6 sm:p-8 text-center space-y-5 overflow-hidden"
+              >
+                {/* Floating hearts & sparkles */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                  <Heart className="w-5 h-5 text-strawberry fill-strawberry/70 absolute top-5 left-7 animate-float-slow" />
+                  <Sparkles className="w-5 h-5 text-mutedrose/70 absolute top-7 right-8 animate-pulse-soft" />
+                  <Heart className="w-4 h-4 text-bubblegum fill-bubblegum absolute bottom-14 left-12 animate-float-delayed" />
+                  <Sparkles className="w-4 h-4 text-strawberry absolute bottom-12 right-12 animate-float-slow" />
+                </div>
+
+                {/* Characters meeting in the middle */}
+                <div className="relative z-10 flex items-center justify-center gap-2 py-3">
+                  <div ref={mascReunionRef}>
+                    <MascWolfcutSprite size={68} />
+                  </div>
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: [0, 1.3, 1] }}
+                    transition={{ delay: 0.35, duration: 0.5 }}
+                    className="text-strawberry"
+                  >
+                    <Heart className="w-6 h-6 fill-strawberry" />
+                  </motion.div>
+                  <div ref={coquetteReunionRef}>
+                    <CoquetteWavySprite size={68} />
+                  </div>
+                </div>
+
+                <p className="relative z-10 text-sm sm:text-base font-semibold text-deepberry leading-relaxed">
+                  {SUCCESS_TEXT_PAGE3}
+                </p>
+
+                {/* Subtle navigation interaction to Page 4 */}
+                <div className="relative z-10 pt-2 flex justify-center">
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => {
+                      onInteract?.();
+                      onNextPage();
+                    }}
+                    aria-label="Continue to page 4"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl bg-gradient-to-r from-bubblegum to-strawberry text-deepberry font-semibold text-sm shadow-sticker border border-mutedrose/20 transition"
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.div>
+            )}
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // PAGE 4 — THE CLOSING LETTER
+      // Soft intimate scrapbook closing, progressive reveal, exact 5 paragraphs.
+      // =========================================================================
+      const CLOSING_PARAGRAPHS = [
+        'you never have to be anything other than yourself to be adored by me. you don’t have to be at your best all the time, and you never have to feel like you’re too much. you’re enough just the way you are, even on the days when you don’t feel like it.',
+        'and hey, don’t hesitate to ask me for a ride, okay? just tell me when you’re done, and i’ll let you know if i can come get you. i’d love to, really.',
+        'you’ll always have my shoulder to lean on, whether you need to let everything out, tell me about your day, or just have someone sit beside you. even if we don’t say a single word, i’ll still be happy to be there with you.',
+        'i hope you know you can always reach out to me, on the good days and the not-so-good ones. you don’t have to go through everything on your own.',
+        'i’m really glad it’s you. i’ve got your back, okay? always',
+      ];
+
+      function Page4ClosingLetter() {
+        const letterRef = useRef(null);
+
+        useEffect(() => {
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (prefersReduced || !letterRef.current) return;
+
+          gsap.fromTo(
+            letterRef.current,
+            { clipPath: 'inset(0% 0% 100% 0% round 28px)', opacity: 0.4 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
+              opacity: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+            }
+          );
+        }, []);
+
+        return (
+          <div className="w-full max-w-xl mx-auto">
+            <div className="relative">
+              {/* Soft layered scrapbook backing */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute -inset-2 rounded-[2.1rem] bg-bubblegum/35 rotate-1"
+              />
+
+              <article
+                ref={letterRef}
+                className="relative rounded-[1.85rem] bg-warmwhite border-2 border-bubblegum/80 shadow-paper px-6 py-8 sm:px-10 sm:py-11 overflow-hidden"
+              >
+                {/* Delicate corner doodle & sticker */}
+                <div
+                  aria-hidden="true"
+                  className="washi-tape w-24 h-5 rounded-sm mx-auto -mt-10 sm:-mt-13 mb-6 rotate-1"
+                />
+
+                <div className="space-y-5 sm:space-y-6 text-deepberry text-[15px] sm:text-base leading-[1.85]">
+                  {CLOSING_PARAGRAPHS.map((para, index) => {
+                    const isFinal = index === CLOSING_PARAGRAPHS.length - 1;
+                    return (
+                      <motion.p
+                        key={index}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.25 + index * 0.24,
+                          duration: 0.55,
+                          ease: 'easeOut',
+                        }}
+                        className={
+                          isFinal
+                            ? 'pt-3 mt-2 border-t border-bubblegum/50 font-display font-semibold text-lg sm:text-xl text-mutedrose tracking-wide'
+                            : ''
+                        }
+                      >
+                        {para}
+                      </motion.p>
+                    );
+                  })}
+                </div>
+
+                {/* Soft decorative doodle at bottom right */}
+                <div aria-hidden="true" className="mt-7 flex justify-end">
+                  <Heart className="w-5 h-5 text-strawberry fill-strawberry/60 animate-pulse-soft" />
+                </div>
+              </article>
+            </div>
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // ROOT APPLICATION (Pages 1 -> 2 -> 3 -> 4)
+      // =========================================================================
+      function App() {
+        const [page, setPage] = useState(1);
+        const [interactTick, setInteractTick] = useState(0);
+
+        const bumpInteraction = useCallback(() => {
+          setInteractTick((t) => t + 1);
+        }, []);
+
+        const bgVariant =
+          page === 1 ? 'entrance' : page === 2 ? 'letter' : page === 3 ? 'maze' : 'closing';
+
+        return (
+          <MotionConfig reducedMotion="user">
+            <div className="relative min-h-[100dvh] w-full overflow-x-hidden">
+              <BackgroundDecor variant={bgVariant} />
+              <MusicPlayer autoPlayTrigger={interactTick} />
+
+              <AnimatePresence mode="wait">
+                {page === 1 && (
+                  <PageTransition key="page-1" pageKey="page-1">
+                    <Page1Entrance
+                      onInteract={bumpInteraction}
+                      onSuccessNavigate={() => setPage(2)}
+                    />
+                  </PageTransition>
+                )}
+
+                {page === 2 && (
+                  <PageTransition key="page-2" pageKey="page-2">
+                    <Page2ComplaintLetter
+                      onInteract={bumpInteraction}
+                      onNextPage={() => setPage(3)}
+                    />
+                  </PageTransition>
+                )}
+
+                {page === 3 && (
+                  <PageTransition key="page-3" pageKey="page-3">
+                    <Page3Maze
+                      onInteract={bumpInteraction}
+                      onNextPage={() => setPage(4)}
+                    />
+                  </PageTransition>
+                )}
+
+                {page === 4 && (
+                  <PageTransition key="page-4" pageKey="page-4">
+                    <Page4ClosingLetter />
+                  </PageTransition>
+                )}
+              </AnimatePresence>
+            </div>
+          </MotionConfig>
+        );
+      }
+
+      createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
